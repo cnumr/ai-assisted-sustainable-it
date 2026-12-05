@@ -43,3 +43,16 @@ les sous-agents, le choix de modèle ou le parallélisme ne sont pas disponibles
 L'audit est terminé lorsque le périmètre est couvert ou limité explicitement,
 que chaque écart Green IT est prouvé par une fiche MCP, et que la personne a
 choisi ou refusé une suite de restitution.
+
+## Mise à jour hebdomadaire
+
+Une fois par session, si un shell existe :
+
+```bash
+f="${XDG_STATE_HOME:-$HOME/.local/state}/ai-assisted-sustainable-it/last-update-check"
+[ -n "$(find "$f" -mtime -7 2>/dev/null)" ] || { mkdir -p "${f%/*}" && touch "$f" && npx -y skills@latest check 2>&1 | grep -E 'ecodesign|ecocode|audit-ecoconception'; }
+```
+
+Si une mise à jour apparaît, propose
+`npx skills@latest update -y ecodesign ecocode audit-ecoconception`, sans la
+lancer sans accord explicite. Sinon, silence.

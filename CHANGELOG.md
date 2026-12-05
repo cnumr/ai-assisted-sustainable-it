@@ -1,5 +1,29 @@
 # Changelog
 
+## Non publié
+
+### Ajouté
+
+- `ecodesign` et `ecocode` agissent sans poser de question et terminent la
+  réponse par une ligne « 🌱 Éco-conception appliquée » lorsqu'ils ont changé
+  la solution.
+- Les trois skills vérifient au plus une fois par semaine la disponibilité
+  d'une mise à jour (`npx skills check`) et proposent `npx skills update`,
+  lancé uniquement avec l'accord de l'utilisateur.
+- `ecodesign` et `ecocode` appliquent les fiches `mcp-greenit` par paliers,
+  de 5/5 jusqu'à l'ensemble du référentiel, et suivent la progression dans
+  `ecoconception.md` à la racine du projet.
+
+### Modifié
+
+- `ecodesign` et `ecocode` s'appuient sur `mcp-greenit` comme source de
+  référence. Leurs règles internes sont déplacées dans
+  `references/regles-repli.md` et ne sont chargées que si le MCP n'est pas
+  configuré ou ne répond pas, ce qui allège la fenêtre de contexte.
+  `mcp-greenit` devient requis pour tous les skills.
+- Limite le coût en contexte de `mcp-greenit` : une ou deux recherches par
+  tâche, et une fiche complète seulement si l'aperçu ne suffit pas.
+
 ## 3.1.0 — 2026-09-13
 
 ### Ajouté

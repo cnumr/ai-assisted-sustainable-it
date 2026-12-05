@@ -88,3 +88,70 @@ grep -Fq '`ecodesign` et `ecocode` restent proactifs' "$root/CLAUDE.md"
 grep -Fq "\`audit-ecoconception\` audite l'eco-conception fonctionnelle et l'ecocode." "$root/README.md"
 grep -Fq "\`audit-ecoconception\` audite l'eco-conception fonctionnelle et l'ecocode." "$root/AGENTS.md"
 grep -Fq "\`audit-ecoconception\` audite l'eco-conception fonctionnelle et l'ecocode." "$root/CLAUDE.md"
+
+for skill in ecodesign ecocode; do
+  grep -Fq '## Debrief' "$root/skills/$skill/SKILL.md"
+  grep -Fq '🌱 Éco-conception appliquée' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'mcp-greenit' "$root/skills/$skill/SKILL.md"
+done
+! grep -Fq '## Debrief' "$root/skills/audit-ecoconception/SKILL.md"
+
+grep -Fq '## Mise à jour' "$root/README.md"
+grep -Fq 'npx skills@latest check' "$root/README.md"
+grep -Fq 'npx skills@latest update -y' "$root/README.md"
+
+for skill in ecodesign ecocode; do
+  grep -Fq '## Source de référence : mcp-greenit' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'greenit_chercher_fiche' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'greenit_obtenir_fiche_complete' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'la fiche du MCP prime' "$root/skills/$skill/SKILL.md"
+  ! grep -Fq 'non consulté' "$root/skills/$skill/SKILL.md"
+done
+
+for skill in ecodesign ecocode audit-ecoconception; do
+  grep -Fq '## Mise à jour hebdomadaire' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'ai-assisted-sustainable-it/last-update-check' "$root/skills/$skill/SKILL.md"
+  grep -Fq -- '-mtime -7' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'npx -y skills@latest check' "$root/skills/$skill/SKILL.md"
+  grep -Fq "accord explicite" "$root/skills/$skill/SKILL.md"
+done
+
+for path in README.md AGENTS.md CLAUDE.md; do
+  grep -Fqx -- '- MCP `mcp-greenit` : requis pour tous les skills, source de référence des fiches RWEB.' "$root/$path"
+done
+
+for skill in ecodesign ecocode; do
+  test -f "$root/skills/$skill/references/regles-repli.md"
+  grep -Fq '(references/regles-repli.md)' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'RWEB_' "$root/skills/$skill/references/regles-repli.md"
+  ! grep -Fq 'RWEB_' "$root/skills/$skill/SKILL.md"
+done
+
+for skill in ecodesign ecocode audit-ecoconception; do
+  words="$(awk '/^## Mise à jour hebdomadaire/{f=1} f' "$root/skills/$skill/SKILL.md" | wc -w)"
+  test "$words" -le 70
+done
+
+for skill in ecodesign ecocode; do
+  grep -Fq 'une ou deux recherches' "$root/skills/$skill/SKILL.md"
+  grep -Fq "que si l'aperçu ne suffit pas" "$root/skills/$skill/SKILL.md"
+done
+grep -Fq 'mcp-greenit` est hébergé' "$root/README.md"
+
+for skill in ecodesign ecocode; do
+  grep -Fq '## Application progressive' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'greenit_lister_fiches' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'ecoconception.md' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'palier' "$root/skills/$skill/SKILL.md"
+  grep -Fq 'non applicable' "$root/skills/$skill/SKILL.md"
+done
+grep -Fq 'lifecycle=1-specification' "$root/skills/ecodesign/SKILL.md"
+grep -Fq 'lifecycle=3-developement' "$root/skills/ecocode/SKILL.md"
+grep -Fq 'ecoconception.md' "$root/README.md"
+
+for skill in ecodesign ecocode; do
+  body="$(awk '/^## Mise à jour hebdomadaire/{exit} 1' "$root/skills/$skill/SKILL.md")"
+  ! grep -Eq 'accord|propose' <<<"$body"
+  grep -Fq 'sans demander' <<<"$body"
+  test "$(awk '/^## Debrief/{f=1} /^## Mise à jour/{f=0} f && /^```text/{c=1;next} c && /^```/{c=0} c' "$root/skills/$skill/SKILL.md" | wc -l)" -eq 1
+done

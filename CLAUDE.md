@@ -17,7 +17,7 @@ $audit-ecoconception navigateur https://example.com
 
 ## Prérequis
 
-- MCP `mcp-greenit` pour tout audit.
+- MCP `mcp-greenit` : requis pour tous les skills, source de référence des fiches RWEB.
 - MCP `playwright` : requis pour les audits fonctionnels et runtime dans le navigateur.
 
 ## Installation
