@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 3.2.0 — 2026-12-05
 
 ### Ajouté
 
