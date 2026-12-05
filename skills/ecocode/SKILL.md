@@ -5,37 +5,63 @@ description: Use when writing or modifying front-end, back-end, build, or cache 
 
 # EcoCode — règles d'implémentation actives
 
-Applique ces règles **automatiquement** quand tu écris ou modifies une solution. Pas besoin qu'on te le demande.
+Applique **automatiquement** les recommandations d'éco-conception quand tu écris ou modifies une solution. Pas besoin qu'on te le demande.
 
-## Front-end
+## Source de référence : mcp-greenit
 
-### Chargement
+`mcp-greenit` est la source de vérité : son référentiel évolue, les règles
+de repli sont un résumé figé.
 
-- **Lazy-load** : attribut `loading="lazy"` sur toutes les `<img>` hors viewport ; `import()` dynamique pour le code non critique (`RWEB_0051`, `RWEB_0046`)
-- **Imports ciblés** : importe les fonctions, pas les libs entières — `import { debounce } from 'lodash-es'` pas `import _ from 'lodash'` (`RWEB_0015`)
-- **Taille images** : utilise `srcset`/`sizes`, format WebP ou AVIF de préférence au JPEG/PNG (`RWEB_0048`, `RWEB_0049`)
-- **Pas d'autoplay** : jamais `autoplay` sur `<video>` ou `<audio>` sans contrôle explicite utilisateur (`RWEB_0106`)
+- Une fois par tâche, en complément du palier courant, fais
+  une ou deux recherches `greenit_chercher_fiche` sur les thèmes principaux
+  (par exemple images, cache, pagination, requêtes).
+- Décide à partir des titres et aperçus. N'appelle
+  `greenit_obtenir_fiche_complete` que si l'aperçu ne suffit pas pour trancher.
+- En cas de divergence, la fiche du MCP prime sur les règles de repli.
+- Ne relance pas ces appels à chaque modification d'une même tâche.
+- Si `mcp-greenit` n'est pas configuré ou ne répond pas, lis et applique les
+  [règles de repli](references/regles-repli.md), puis indique-le dans le
+  debrief.
 
-### DOM & rendu
+## Application progressive
 
-- **CSS > JS** : préfère `transition` et `animation` CSS aux animations JavaScript (`RWEB_0009`)
-- **CSS > images** : utilise `gradient`, `border-radius`, `clip-path` plutôt que des images décoratives (`RWEB_0037`)
-- **Batch DOM** : ne modifie pas le DOM pendant la traversée — regroupe les changements, utilise `DocumentFragment` (`RWEB_0044`)
-- **Cache DOM** : stocke les références DOM dans des variables avant les boucles — pas de `querySelector` répété (`RWEB_0054`)
-- **Délégation** : un seul event listener sur le parent au lieu de N listeners sur chaque enfant (`RWEB_0056`)
-- **Repaint/reflow** : évite de lire `offsetHeight`/`offsetWidth` juste après avoir modifié des styles CSS (`RWEB_0052`)
-- **Tâches JS** : découpe les traitements longs en chunks < 50ms — `requestIdleCallback`, `setTimeout(fn, 0)`, Web Workers (`RWEB_0053`)
+Agis sans demander de décision ni rien proposer : applique, puis signale.
 
-## Back-end
+Applique les fiches par paliers, des plus performantes aux moins prioritaires.
+Le palier N filtre `impact_min` et `priorite_min` à 6 − N : palier 1 = 5/5,
+palier 5 = toutes les fiches.
 
-- **Async** : traite les opérations lourdes de manière asynchrone — jobs, queues, workers — ne bloque pas le thread principal (`RWEB_0007`)
-- **Cache calculs** : mémoïse les résultats coûteux — `@lru_cache` (Python), Redis, Memcache — plutôt que de recalculer (`RWEB_0016`)
-- **Batch queries** : évite les boucles qui génèrent N requêtes SQL — `select_related`/`prefetch_related` (Django), `include` (Laravel), `JOIN` ou `IN (...)` (`RWEB_0021`)
-- **Types DB** : utilise le type le plus petit adapté — `INT` pas `BIGINT`, `VARCHAR(n)` pas `TEXT` sans justification (`RWEB_0063`)
-- **Stockage minimal** : ne persiste que les données strictement nécessaires — pas de colonnes "au cas où" (`RWEB_0023`)
-- **TTL données** : toute table/collection a une politique d'expiration — TTL Redis, `deleted_at`, job de purge (`RWEB_0079`)
+- Lis ou crée `ecoconception.md` à la racine du projet : palier courant de
+  chaque skill et tableau Fiche | Statut | Preuve. Statuts : `à faire`,
+  `appliquée`, `non applicable` ; preuve : fichier ou raison.
+- Une fois par tâche, liste les fiches du palier avec
+  `greenit_lister_fiches(impact_min, priorite_min, lifecycle=3-developement)`,
+  puis `lifecycle=4-production`.
+- Applique-les au code touché par la tâche et mets à jour statut et preuve.
+- Quand aucune fiche du palier n'est plus `à faire`, passe au palier suivant.
 
-## Build & config
+## Debrief
 
-- **Cache-Control** : assets statiques avec content hash → `Cache-Control: max-age=31536000, immutable` (`RWEB_0075`)
-- **Minification** : configure le build tool pour minifier CSS, JS, HTML, SVG en production (`RWEB_0077`)
+Si l'éco-conception a changé la solution, termine ta réponse par une seule
+ligne, commune à `ecodesign` et `ecocode` :
+
+```text
+🌱 Éco-conception appliquée : [fiches RWEB appliquées, en quelques mots] — palier [N]
+```
+
+- Ne cite que les fiches réellement appliquées ; n'invente aucun identifiant.
+- Si `mcp-greenit` est indisponible, remplace le palier par « règles de repli ».
+- Sinon, aucun debrief.
+
+## Mise à jour hebdomadaire
+
+Une fois par session, si un shell existe :
+
+```bash
+f="${XDG_STATE_HOME:-$HOME/.local/state}/ai-assisted-sustainable-it/last-update-check"
+[ -n "$(find "$f" -mtime -7 2>/dev/null)" ] || { mkdir -p "${f%/*}" && touch "$f" && npx -y skills@latest check 2>&1 | grep -E 'ecodesign|ecocode|audit-ecoconception'; }
+```
+
+Si une mise à jour apparaît, propose
+`npx skills@latest update -y ecodesign ecocode audit-ecoconception`, sans la
+lancer sans accord explicite. Sinon, silence.

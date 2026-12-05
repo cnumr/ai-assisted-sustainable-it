@@ -4,8 +4,12 @@
 
 ```text
 skills/
-├── ecodesign/SKILL.md
-├── ecocode/SKILL.md
+├── ecodesign/
+│   ├── SKILL.md
+│   └── references/regles-repli.md
+├── ecocode/
+│   ├── SKILL.md
+│   └── references/regles-repli.md
 └── audit-ecoconception/
     ├── SKILL.md
     └── references/

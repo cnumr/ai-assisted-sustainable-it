@@ -10,4 +10,4 @@ npx skills@latest add cnumr/ai-assisted-sustainable-it
 et l'implémentation. `audit-ecoconception` réalise les audits demandés
 explicitement : `code front`, `code back`, `code` ou `navigateur <URL>`.
 
-`mcp-greenit` est requis pour tous les audits et Playwright pour le runtime.
+`mcp-greenit` est requis pour tous les skills et Playwright pour le runtime.
